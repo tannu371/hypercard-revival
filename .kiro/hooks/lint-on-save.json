@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Lint and format on save",
+      "description": "Keeps formatting out of every conversation",
+      "trigger": "PostFileSave",
+      "matcher": "\\.(ts|tsx|css)$",
+      "action": { "type": "command", "command": "npx prettier --write $KIRO_FILE_PATH && npx eslint --fix $KIRO_FILE_PATH" }
+    }
+  ]
+}

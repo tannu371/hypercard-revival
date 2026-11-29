@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Gate destructive shell commands",
+      "description": "Refuse anything that can destroy work",
+      "trigger": "PreToolUse",
+      "matcher": "shell",
+      "action": {
+        "type": "agent",
+        "prompt": "If the pending shell command contains 'rm -rf', 'git push --force', 'git reset --hard', or 'DROP TABLE', refuse it and explain why. Otherwise allow."
+      }
+    }
+  ]
+}

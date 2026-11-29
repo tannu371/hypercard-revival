@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Property-test the parser on every interpreter change",
+      "description": "1000 generated programs run whenever the interpreter is touched",
+      "trigger": "PostFileSave",
+      "matcher": "src/interpreter/.*\\.ts$",
+      "action": { "type": "command", "command": "npx vitest run --reporter=basic -t pbt" }
+    }
+  ]
+}
